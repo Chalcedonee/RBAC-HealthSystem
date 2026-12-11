@@ -1,6 +1,5 @@
 <?php
 
-// Include the authentication script to check if the user is logged in
 require_once "../auth/auth.php";
 require_once "../config/database.php";
 
@@ -33,7 +32,6 @@ $stmt->execute([
 echo "Admin account created successfully!";
 
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
