@@ -3,6 +3,8 @@
 
 require_once "../auth/auth.php";
 require_once "../config/database.php";
+require_once "../../functions/rbac.php";
+requireRole(2);
 
 // Doctor account details
 $fullName = "Doctor Chamberlain";

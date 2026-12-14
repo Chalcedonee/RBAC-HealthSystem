@@ -1,35 +1,9 @@
 <?php
 
-require_once "../auth/auth.php";
-require_once "../config/database.php";
+require_once "../../functions/rbac.php";
 
-// Admin account details
-$fullName = "System Administrator";
-$username = "admin";
-$email = "admin@example.com";
-$password = "admin123";
-
-// Hash the password
-$passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
-// Insert Admin account
-$sql = "INSERT INTO users
-        (role_id, full_name, username, email, password_hash)
-        VALUES
-        (:role_id, :full_name, :username, :email, :password_hash)";
-
-$stmt = $pdo->prepare($sql);
-
-// Execute the statement with the provided values
-$stmt->execute([
-  ":role_id" => 1,
-  ":full_name" => $fullName,
-  ":username" => $username,
-  ":email" => $email,
-  ":password_hash" => $passwordHash
-]);
-
-echo "Admin account created successfully!";
+// Only Admin accounts can access this page
+requireRole(1);
 
 ?>
 
@@ -39,10 +13,20 @@ echo "Admin account created successfully!";
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel</title>
+  <title>Admin Dashboard</title>
 </head>
 
 <body>
+
+  <h1>Admin Dashboard</h1>
+
+  <h2>
+    Welcome, <?= htmlspecialchars($_SESSION["full_name"]) ?>!
+  </h2>
+
+  <p>You are logged in as an Administrator.</p>
+
+  <a href="../../auth/logout.php">Logout</a>
 
 </body>
 

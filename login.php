@@ -1,14 +1,7 @@
-
 <?php
 
 require_once "config/database.php";
 require_once "auth/auth.php";
-
-// Redirect users who are already logged in
-if (isLoggedIn()) {
-    header("Location: index.php");
-    exit;
-}
 
 $error = "";
 
@@ -22,7 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($username) || empty($password)) {
 
         $error = "Please enter your username and password.";
-
     } else {
 
         // Find the user account
@@ -56,14 +48,35 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["full_name"] = $user["full_name"];
             $_SESSION["username"] = $user["username"];
 
-            // Redirect based on user role
-            header("Location: index.php");
-            exit;
+            // Redirect users based on their role
+            switch ($_SESSION["role_id"]) {
 
+                case 1:
+                    header("Location: app/admin/index.php");
+                    break;
+
+                case 2:
+                    header("Location: app/doctor/index.php");
+                    break;
+
+                case 3:
+                    header("Location: app/receptionist/index.php");
+                    break;
+
+                case 4:
+                    header("Location: app/nurse/index.php");
+                    break;
+
+                default:
+                    session_destroy();
+                    header("Location: login.php");
+                    exit;
+            }
+
+            exit;
         } else {
 
             $error = "Invalid username or password.";
-
         }
     }
 }
@@ -72,11 +85,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Healthcare Management System</title>
 </head>
+
 <body>
 
     <h2>Healthcare Management System</h2>
@@ -107,4 +122,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </form>
 
 </body>
+
 </html>
