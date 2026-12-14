@@ -7,6 +7,7 @@ if (isLoggedIn()) {
   echo "<br>Welcome, " . htmlspecialchars($_SESSION["full_name"]);
   echo "<br>User ID: " . $_SESSION["user_id"];
   echo "<br>Role ID: " . $_SESSION["role_id"];
+  echo '<br><br><a href="logout.php">Sign out</a>';
 } else {
   echo "You are not logged in.";
 }
