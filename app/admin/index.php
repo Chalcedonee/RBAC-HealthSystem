@@ -103,6 +103,20 @@ $users = $pdo->query(
      ORDER BY u.user_id ASC"
 )->fetchAll(PDO::FETCH_ASSOC);
 
+// Retrieve login history (last 50)
+// NOTE: if your column names differ, copy the query from manage.php instead
+$history = $pdo->query(
+  "SELECT
+        u.username,
+        ls.login_at,
+        ls.logout_at,
+        ls.ended_by
+     FROM login_sessions ls
+     JOIN users u ON u.user_id = ls.user_id
+     ORDER BY ls.login_at DESC
+     LIMIT 50"
+)->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 <!DOCTYPE html>
@@ -119,6 +133,8 @@ $users = $pdo->query(
   <h2>Admin Dashboard</h2>
 
   <p>Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? '') ?>!</p>
+
+  <p><a href="manage.php"><button type="button">Manage Staff</button></a></p>
 
   <hr>
 
@@ -182,6 +198,32 @@ $users = $pdo->query(
         <td><?= htmlspecialchars($u['username']) ?></td>
         <td><?= htmlspecialchars($u['role_name']) ?></td>
         <td><?= htmlspecialchars($u['account_status']) ?></td>
+      </tr>
+
+    <?php endforeach; ?>
+
+  </table>
+
+  <hr>
+
+  <h3>Login History (last 50)</h3>
+
+  <table border="1" cellpadding="6">
+
+    <tr>
+      <th>Username</th>
+      <th>Logged In</th>
+      <th>Logged Out</th>
+      <th>Ended By</th>
+    </tr>
+
+    <?php foreach ($history as $h): ?>
+
+      <tr>
+        <td><?= htmlspecialchars($h['username']) ?></td>
+        <td><?= htmlspecialchars($h['login_at']) ?></td>
+        <td><?= $h['logout_at'] ? htmlspecialchars($h['logout_at']) : '—' ?></td>
+        <td><?= $h['ended_by'] ? htmlspecialchars($h['ended_by']) : '—' ?></td>
       </tr>
 
     <?php endforeach; ?>

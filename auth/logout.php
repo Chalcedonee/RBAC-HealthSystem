@@ -1,9 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../functions/session_log.php'; // also starts the session
-
-// Record the logout time (must be before the session is cleared)
-end_login_log($pdo);
+session_start();
 
 // Clear all session data
 $_SESSION = [];
