@@ -1,20 +1,45 @@
 <?php
+
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../functions/rbac.php';
 
+// Only Admin and Nurse accounts can access this dashboard
 requireRole($pdo, ['Admin', 'Nurse'], '../../login.php');
-requirePermission($pdo, 'view_patients', '../../login.php');
+
+// Check Nurse permissions
+requirePermission($pdo, 'view_records', '../../login.php');
+
 ?>
-<h2>Patients</h2>
-<p>Patient list goes here.</p>
 
-<?php if (can($pdo, 'record_vitals')): ?>
-  <a href="#">Record Vitals</a><br>
-<?php endif; ?>
+<!DOCTYPE html>
+<html lang="en">
 
-<?php if (can($pdo, 'delete_patients')): ?>
-  <a href="#">Delete Patient</a><br>
-<?php endif; ?>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nurse Dashboard</title>
+</head>
 
-<br>
-<a href="../../auth/logout.php">Sign out</a>
+<body>
+
+  <h2>Nurse Dashboard</h2>
+
+  <p>
+    Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? '') ?>!
+  </p>
+
+  <h3>Patient Records</h3>
+
+  <p>View the patient records you have created.</p>
+
+  <?php if (can($pdo, 'create_records')): ?>
+    <a href="#">Create Patient Record</a>
+  <?php endif; ?>
+
+  <br><br>
+
+  <a href="../../auth/logout.php">Sign out</a>
+
+</body>
+
+</html>

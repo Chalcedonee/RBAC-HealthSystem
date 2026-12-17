@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../functions/rbac.php';
 
-requireRole($pdo, ['Admin', 'Doctor'], '../../login.php');
+requireRole($pdo, ['Doctor'], '../../login.php');
 requirePermission($pdo, 'view_patients', '../../login.php');
 ?>
 <h2>Doctor Dashboard</h2>

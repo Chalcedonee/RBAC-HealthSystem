@@ -48,6 +48,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["full_name"] = $user["full_name"];
             $_SESSION["username"] = $user["username"];
 
+            // Clear cached role and permission data
+            unset($_SESSION["role_name"]);
+            unset($_SESSION["permissions"]);
+
             // Redirect users based on their role
             switch ($_SESSION["role_id"]) {
 
