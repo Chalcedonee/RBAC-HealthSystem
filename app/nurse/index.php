@@ -33,7 +33,7 @@ requirePermission($pdo, 'view_records', '../../login.php');
   <p>View the patient records you have created.</p>
 
   <?php if (can($pdo, 'create_records')): ?>
-    <a href="#">Create Patient Record</a>
+    <a href="create_record.php">Create Patient Record</a>
   <?php endif; ?>
 
   <br><br>

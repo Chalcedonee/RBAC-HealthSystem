@@ -33,7 +33,7 @@ requirePermission($pdo, 'register_patients', '../../login.php');
   <p>Register new patients in the healthcare system.</p>
 
   <?php if (can($pdo, 'register_patients')): ?>
-    <a href="#">Register New Patient</a>
+    <a href="register_patient.php">Register New Patient</a>
   <?php endif; ?>
 
   <br><br>
