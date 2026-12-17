@@ -1,27 +1,45 @@
 <?php
+
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../functions/rbac.php';
 
-requireRole($pdo, ['Admin', 'Receptionist'], '../../login.php');
-requirePermission($pdo, 'view_patients', '../../login.php');
+// Only Receptionists can access this dashboard
+requireRole($pdo, ['Receptionist'], '../../login.php');
+
+// Check registration permission
+requirePermission($pdo, 'register_patients', '../../login.php');
+
 ?>
-<h2>Receptionist Dashboard</h2>
-<p>Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? '') ?></p>
 
-<h3>Patients</h3>
-<p>Patient list goes here.</p>
+<!DOCTYPE html>
+<html lang="en">
 
-<?php if (can($pdo, 'add_patients')): ?>
-  <a href="#">Register New Patient</a><br>
-<?php endif; ?>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptionist Dashboard</title>
+</head>
 
-<?php if (can($pdo, 'view_records')): ?>
-  <a href="#">View Medical Records</a><br> <!-- receptionist never sees this -->
-<?php endif; ?>
+<body>
 
-<?php if (can($pdo, 'edit_patients')): ?>
-  <a href="#">Edit Patient Info</a><br> <!-- receptionist never sees this -->
-<?php endif; ?>
+  <h2>Receptionist Dashboard</h2>
 
-<br>
-<a href="../../auth/logout.php">Sign out</a>
+  <p>
+    Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? '') ?>!
+  </p>
+
+  <h3>Patient Registration</h3>
+
+  <p>Register new patients in the healthcare system.</p>
+
+  <?php if (can($pdo, 'register_patients')): ?>
+    <a href="#">Register New Patient</a>
+  <?php endif; ?>
+
+  <br><br>
+
+  <a href="../../auth/logout.php">Sign out</a>
+
+</body>
+
+</html>
