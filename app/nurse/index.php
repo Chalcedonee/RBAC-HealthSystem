@@ -1,52 +1,20 @@
 <?php
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../functions/rbac.php';
 
-
-require_once "../auth/auth.php";
-require_once "../config/database.php";
-require_once "../../functions/rbac.php";
-requireRole(4);
-
-// Nurse account details
-$fullName = "Nurse Sage";
-$username = "nursesage";
-$email = "nursesage@example.com";
-$password = "nurse123";
-
-// Hash the password
-$passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
-// Insert Nurse account
-$sql = "INSERT INTO users
-        (role_id, full_name, username, email, password_hash)
-        VALUES
-        (:role_id, :full_name, :username, :email, :password_hash)";
-
-$stmt = $pdo->prepare($sql);
-
-// Execute the statement with the provided values
-$stmt->execute([
-  ":role_id" => 4,
-  ":full_name" => $fullName,
-  ":username" => $username,
-  ":email" => $email,
-  ":password_hash" => $passwordHash
-]);
-
-echo "Nurse account created successfully!";
-
+requireRole($pdo, ['Admin', 'Nurse'], '../../login.php');
+requirePermission($pdo, 'view_patients', '../../login.php');
 ?>
+<h2>Patients</h2>
+<p>Patient list goes here.</p>
 
-<!DOCTYPE html>
-<html lang="en">
+<?php if (can($pdo, 'record_vitals')): ?>
+  <a href="#">Record Vitals</a><br>
+<?php endif; ?>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nurse Panel</title>
-</head>
+<?php if (can($pdo, 'delete_patients')): ?>
+  <a href="#">Delete Patient</a><br>
+<?php endif; ?>
 
-<body>
-
-</body>
-
-</html>
+<br>
+<a href="../../auth/logout.php">Sign out</a>

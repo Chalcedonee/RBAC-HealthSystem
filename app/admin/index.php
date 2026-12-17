@@ -1,33 +1,28 @@
 <?php
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../functions/rbac.php';
 
-require_once "../../functions/rbac.php";
+requireRole($pdo, ['Admin'], '../../login.php');
+requirePermission($pdo, 'manage_users', '../../login.php');
 
-// Only Admin accounts can access this page
-requireRole(1);
-
+$users = $pdo->query(
+    "SELECT u.user_id, u.full_name, u.username, r.role_name, u.account_status
+     FROM users u JOIN roles r ON r.role_id = u.role_id"
+)->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard</title>
-</head>
-
-<body>
-
-  <h1>Admin Dashboard</h1>
-
-  <h2>
-    Welcome, <?= htmlspecialchars($_SESSION["full_name"]) ?>!
-  </h2>
-
-  <p>You are logged in as an Administrator.</p>
-
-  <a href="../../auth/logout.php">Logout</a>
-
-</body>
-
-</html>
+<h2>All Accounts</h2>
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Name</th><th>Username</th><th>Role</th><th>Status</th>
+  </tr>
+<?php foreach ($users as $u): ?>
+  <tr>
+    <td><?= htmlspecialchars($u['full_name']) ?></td>
+    <td><?= htmlspecialchars($u['username']) ?></td>
+    <td><?= htmlspecialchars($u['role_name']) ?></td>
+    <td><?= htmlspecialchars($u['account_status']) ?></td>
+  </tr>
+<?php endforeach; ?>
+</table>
+<br>
+<a href="../../auth/logout.php">Sign out</a>
