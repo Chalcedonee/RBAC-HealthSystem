@@ -19,14 +19,6 @@ requirePermission($pdo, 'view_patients', '../../login.php');
   <a href="#">Edit Medical Records</a><br>
 <?php endif; ?>
 
-<?php if (can($pdo, 'edit_patients')): ?>
-  <a href="#">Edit Patient Info</a><br>
-<?php endif; ?>
-
-<?php if (can($pdo, 'prescribe')): ?>
-  <a href="#">Write Prescription</a><br>
-<?php endif; ?>
-
 <?php if (can($pdo, 'delete_patients')): ?>
   <a href="#">Delete Patient</a><br> <!-- doctor never sees this -->
 <?php endif; ?>
