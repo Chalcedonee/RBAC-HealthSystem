@@ -2,6 +2,7 @@
 
 require_once "config/database.php";
 require_once "auth/auth.php";
+require_once "functions/session_log.php";
 
 $error = "";
 
@@ -21,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $sql = "SELECT user_id, role_id, full_name, username,
                        password_hash, account_status
                 FROM users
-                WHERE username = :username
+                WHERE username = :username AND deleted_at IS NULL
                 LIMIT 1";
 
         $stmt = $pdo->prepare($sql);
@@ -51,6 +52,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Clear cached role and permission data
             unset($_SESSION["role_name"]);
             unset($_SESSION["permissions"]);
+
+            // Record the login time
+            start_login_log($pdo, $user["user_id"]);
 
             // Redirect users based on their role
             switch ($_SESSION["role_id"]) {
